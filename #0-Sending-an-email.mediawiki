@@ -26,16 +26,23 @@ SMTP smtp = new SMTP(hostname, port, username, password, authenticationType, use
 <p>As you can see we declared <i>6 variables</i> to connect and login to <i>GMAIL SMTP Server</i>.<br>
 <u>If you don't need to provide any credentials to the server</u>, you can simply pass <i>hostname, port, useSSL and markCertificateAsAlwaysSecure</i> parameters to <b>SMTP constructor</b> and login phase will be skipped.</p>
 <h2>Creating a new email</h2>
-<p>Here we go! Let's create our message.</p>
+*Create new Email
 ```C#
 string from = "Harry Potter <voldyihateu@gmail.com>";
 string to = "Nearly Headless Nick <wheresmyhead@gmail.com>";
 string replyTo = "Severus Piton <loveulily@gmail.com>";
 string subject = "I've found your head! Check it out!";
-string message = "<p>Hey <b>Nick</b>!</p><p>I've found your head. Check the attachemnts!</p>";
+string message = "<p>Hey <b>Nick</b>!</p><p>I've found your head. Check the attachments!</p>";
 
 Email.EmailContentType contentType = Email.EmailContentType.HTML;
 
 Email email = new Email(from, to, replyTo, subject, message, contentType);
 ```
-<p>Here we declared our basic variables such as <b>from, to, subject</b> and <b>message</b>.<br>While creating a new instance of <b>Email</b>, we can pass also <i>Cc</i> and <i>Bcc</i> as parameters</p>
+<p>Here we declared our basic variables such as <b>f
+rom, to, subject</b> and <b>message</b>.<br>While creating a new instance of <b>Email</b>, we can pass also <i>Cc</i> and <i>Bcc</i> as parameters</p>
+*Add Attachments
+```C#
+Attachment[] attachments = email.AddAttachment("E:\\info.txt", "E:\\head.jpg");
+```
+<p><b>AddAttachment()</b> method will return an array which contains the attachments we added.<br>
+The array can be used to remove attachments using <b>RemoveAttachment()</b> method.</p>
