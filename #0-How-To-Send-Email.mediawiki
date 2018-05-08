@@ -47,12 +47,13 @@ Attachment[] attachments = email.AddAttachment("E:\\info.txt", "E:\\head.jpg");
 <p><b>AddAttachment()</b> method will return an array which contains the attachments we added.<br>
 The array can be used to remove attachments using <b>RemoveAttachment()</b> method.</p>
 <h2>Sending Email and saving Logs </h2>
-<p>Now that we have created the <i>Email</i>, we only need to call the <b>SendEmail()</b> method.</p>
+<p>Now that the <i>Email</i> has been created, we only need to pass it as parameter to <b>SendEmail()</b> method.</p>
 *Send Email
 ```C#
 bool smtpResult = smtp.SendEmail(email);
 ```
 <p>Varialbe <i>smtpResult</i> will be <b>True</b> if email will be sent successfully.</p>
+<p>If we want to check if there's any error, or we just want to understand how the <i>connection works</i>, we can save logs using <b>SaveLogFile()</b> method.</p>
 *Save Log
 ```C#
 bool saveResult = smtp.SaveLogFile("E:\\logs.txt");
