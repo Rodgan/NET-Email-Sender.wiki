@@ -1,0 +1,2 @@
+<h1>.NET E-Mail Sender</h1>
+<p><b>.NET E-Mail Sender</b> library; written in <i>C#</i> provides an easy way to send email.</p>
