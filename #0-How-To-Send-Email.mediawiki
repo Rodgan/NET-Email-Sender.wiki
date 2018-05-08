@@ -25,7 +25,7 @@ SMTP smtp = new SMTP(hostname, port, username, password, authenticationType, use
 ```
 <p>As you can see we declared <i>6 variables</i> to connect and login to <i>GMAIL SMTP Server</i>.<br>
 <u>If you don't need to provide any credentials to the server</u>, you can simply pass <i>hostname, port, useSSL and markCertificateAsAlwaysSecure</i> parameters to <b>SMTP constructor</b> and login phase will be skipped.</p>
-<h2>Creating a new email</h2>
+<h2>Creating a new Email</h2>
 *Create new Email
 ```C#
 string from = "Harry Potter <voldyihateu@gmail.com>";
@@ -46,3 +46,15 @@ Attachment[] attachments = email.AddAttachment("E:\\info.txt", "E:\\head.jpg");
 ```
 <p><b>AddAttachment()</b> method will return an array which contains the attachments we added.<br>
 The array can be used to remove attachments using <b>RemoveAttachment()</b> method.</p>
+<h2>Sending Email and saving Logs </h2>
+<p>Now that we have created the <i>Email</i>, we only need to call the <b>SendEmail()</b> method.</p>
+*Send Email
+```C#
+bool smtpResult = smtp.SendEmail(email);
+```
+<p>Varialbe <i>smtpResult</i> will be <b>True</b> if email will be sent successfully.</p>
+*Save Log
+```C#
+bool saveResult = smtp.SaveLogFile("E:\\logs.txt");
+```
+<p>Variable <i>saveResult</i> will be <b>True</b> if logs will be saved successfully.</p>
