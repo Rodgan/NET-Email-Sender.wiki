@@ -33,13 +33,14 @@ string to = "Nearly Headless Nick <wheresmyhead@gmail.com>";
 string replyTo = "Severus Piton <loveulily@gmail.com>";
 string subject = "I've found your head! Check it out!";
 string message = "<p>Hey <b>Nick</b>!</p><p>I've found your head. Check the attachments!</p>";
+bool deliveryNotification = true;
+bool readingNotification = true;
 
 Email.EmailContentType contentType = Email.EmailContentType.HTML;
 
-Email email = new Email(from, to, replyTo, subject, message, contentType);
+Email email = new Email(from, to, replyTo, deliveryNotification, readingNotification, subject, message, contentType);
 ```
-<p>Here we declared our basic variables such as <b>f
-rom, to, subject</b> and <b>message</b>.<br>While creating a new instance of <b>Email</b>, we can pass also <i>Cc</i> and <i>Bcc</i> as parameters</p>
+<p>Here we declared our basic variables such as <b>from, to, replyTo, subject, message, deliveryNotification</b> and <b>readingNotification</b>.<br>While creating a new instance of <b>Email</b>, we can pass also <i>Cc</i> and <i>Bcc</i> as parameters</p>
 *Add Attachments
 ```C#
 Attachment[] attachments = email.AddAttachment("E:\\info.txt", "E:\\head.jpg");
